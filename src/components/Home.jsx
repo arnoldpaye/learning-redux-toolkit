@@ -1,19 +1,25 @@
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import productList from "../data/productList.json";
 import cartSlice from "../data/cartSlice";
+import { fetchAllProducts } from "../data/productSlice";
 import "../styles/home.css";
 
 const Home = () => {
-  const { cartProductIds } = useSelector((state) => state.cart);
+  const {
+    cart: { cartProductIds },
+    products,
+  } = useSelector((state) => state);
   const { addToCart, removeFromCart } = cartSlice.actions;
   const dispatch = useDispatch();
 
-  console.log(cartProductIds);
+  useEffect(() => {
+    dispatch(fetchAllProducts("http://localhost:3000/products"));
+  }, [dispatch]);
 
   return (
     <div className="container product-catalogue">
       <div className="row">
-        {productList.products.map((product) => {
+        {products.data.map((product) => {
           return (
             <div className="wrapper col-md-4" key={product.id}>
               <div className="card">
